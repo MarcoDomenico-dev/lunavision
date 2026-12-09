@@ -980,3 +980,10 @@ address { font-style: normal; }
   font-weight: 300;
   line-height: 1.75;
 }
+
+.angebote{border-top:1px solid var(--line, rgba(255,255,255,.1));padding:26px 0;font-family:var(--font-mono, ui-monospace, monospace);font-size:13px;letter-spacing:.04em}
+.angebote .shell{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 28px}
+.angebote .al{opacity:.6}
+.angebote a{text-decoration:none;color:inherit;padding:4px 0;border-bottom:1px solid transparent;transition:opacity .3s,border-color .3s}
+.angebote a:hover{border-color:currentColor}
+.angebote a[aria-current]{color:#E06B38;border-color:#E06B38}

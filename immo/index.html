@@ -71,7 +71,6 @@ tailwind.config = {
       </a>
 
       <nav class="hidden lg:flex items-center gap-8 text-[0.78rem] tracking-[0.14em] uppercase font-semibold text-mute">
-        <a href="/" style="color:#E06B38" class="transition-colors hover:opacity-75">&larr; Hauptseite</a>
         <a href="#leistungen" class="hover:text-bone transition-colors">Leistungen</a>
         <a href="#ablauf"     class="hover:text-bone transition-colors">Ablauf</a>
         <a href="#referenzen" class="hover:text-bone transition-colors">Referenzen</a>
@@ -95,7 +94,6 @@ tailwind.config = {
 
   <div x-show="open" x-cloak x-transition.opacity class="lg:hidden bg-bg/98 backdrop-blur border-t border-line">
     <nav class="px-5 py-6 flex flex-col gap-5 text-sm tracking-[0.14em] uppercase font-semibold">
-      <a href="/" style="color:#E06B38">&larr; Hauptseite</a>
       <a @click="open=false" href="#leistungen" class="text-mute">Leistungen</a>
       <a @click="open=false" href="#ablauf"     class="text-mute">Ablauf</a>
       <a @click="open=false" href="#referenzen" class="text-mute">Referenzen</a>
@@ -495,6 +493,14 @@ tailwind.config = {
 </section>
 
 <!-- ══ FOOTER / IMPRESSUM ══ -->
+<nav aria-label="Alle Angebote von Lunavision" class="border-t border-line">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-[0.8rem] tracking-[0.04em]" style="font-family:ui-monospace,Menlo,monospace">
+    <span class="text-mute">Alle Angebote von Lunavision</span>
+    <a href="/" class="hover:text-accent transition-colors">KI-Agenten und Tools</a>
+    <a href="/gastro/" class="hover:text-accent transition-colors">Gastro: Videos für Betriebe</a>
+    <a href="/immo/" aria-current="page" class="text-accent">Immobilien: Fotos und Videos</a>
+  </div>
+</nav>
 <footer class="border-t border-line bg-surface/40">
   <div class="max-w-7xl mx-auto px-5 lg:px-8 py-14">
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
@@ -525,7 +531,6 @@ tailwind.config = {
       <div>
         <p class="kicker text-mute">Lunavision</p>
         <ul class="mt-5 space-y-2.5 text-sm text-mute">
-          <li><a href="/" style="color:#E06B38" class="transition-colors hover:opacity-75">Zur Hauptseite</a></li>
           <li><a href="mailto:info@lunavision.org" class="hover:text-accent transition-colors">info@lunavision.org</a></li>
           <li><a href="https://wa.me/4915722555178" target="_blank" rel="noopener" class="hover:text-accent transition-colors">WhatsApp</a></li>
         </ul>

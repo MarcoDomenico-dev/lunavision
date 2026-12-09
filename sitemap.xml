@@ -4,6 +4,13 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://lunavision.org/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image>
+      <image:loc>https://lunavision.org/assets/img/og-image.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://lunavision.org/gastro/</loc>
     <lastmod>2026-10-27</lastmod>
     <image:image>
       <image:loc>https://lunavision.org/assets/img/og-image.jpg</image:loc>

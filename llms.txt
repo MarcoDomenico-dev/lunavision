@@ -1,4 +1,26 @@
-# LunaVision
+# Lunavision
+
+> Lunavision ist das Angebot von Marco Giglio aus Ludwigshafen am Rhein für Betriebe im Rhein-Neckar-Raum (Ludwigshafen, Mannheim, Heidelberg). Es gibt drei Bereiche: KI-Agenten, Dashboards, eigene Launchpads und Tools sowie Social-Media-Kampagnen (Startseite), Gastro-Videos im Hochformat und Immobilienmedien. Preise richten sich nach dem Einzelfall und werden im Erstgespräch genannt.
+
+## KI-Agenten, Launchpads und Tools (Startseite)
+
+- KI-Agenten, die feste Aufgaben nach den Regeln des Betriebs erledigen, zum Beispiel Posteingang, Angebote nachfassen, Termine abstimmen. Jede Aktion nach außen braucht die Freigabe des Betriebs.
+- Eigenes Launchpad: eine Startleiste mit eigenen Werkzeugen, Projekten und Programmen als Kacheln.
+- Eigene Tools für den Betriebsalltag, etwa Angebotsrechner, Stundenzettel, Materialliste, Kundenkartei, Rechnungs-Check, Bewertungs-QR, Datenanonymisierer. Sie laufen im Browser auf dem Gerät des Betriebs.
+- Firmenwissen-Datenbank: Antworten nur aus den eigenen Unterlagen, mit Quelle.
+- Social-Media-Inhalte und Kampagnen in Meta für Instagram und Facebook. Zugriff nur über Admin- oder Partnerrechte, nie mit dem Passwort des Kunden.
+
+## Seiten
+
+- [Startseite: KI-Agenten, Launchpad, Tools, Social Media](https://lunavision.org/)
+- [Gastro-Videos mit Leistungen, Paketen und FAQ](https://lunavision.org/gastro/)
+- [Immobilienmedien](https://lunavision.org/immo/)
+- [Impressum](https://lunavision.org/impressum.html)
+- [Datenschutzerklärung](https://lunavision.org/datenschutz.html)
+
+---
+
+## Gastro-Videografie (Seite /gastro/)
 
 > LunaVision ist der Gastro-Videograf Marco Giglio aus Ludwigshafen am Rhein. Er dreht Hochkant-Videos (9:16) für Restaurants, Cafés, Imbisse und kleine Gewerbetreibende in Ludwigshafen, Mannheim, Heidelberg und im Rhein-Neckar-Raum. Über 10 Jahre Erfahrung in der Gastronomie als Koch und Inhaber, 13 Jahre als Kameramann und Cutter. Jedes Video bekommt eigens erstellte Musik mit Nutzungsrecht, ohne GEMA-Forderungen.
 
@@ -21,9 +43,3 @@
 - E-Mail: info@lunavision.org
 - Instagram: https://www.instagram.com/lunavision.ai
 - Anschrift: LunaVision, Marco Giglio, Kranichstr. 11, 67079 Ludwigshafen am Rhein
-
-## Seiten
-
-- [Startseite mit Leistungen, Paketen und FAQ](https://lunavision.org/)
-- [Impressum](https://lunavision.org/impressum.html)
-- [Datenschutzerklärung](https://lunavision.org/datenschutz.html)

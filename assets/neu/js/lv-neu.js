@@ -82,17 +82,6 @@ try{$("yr").textContent=new Date().getFullYear()}catch(e){}
   on(window,"scroll",req,{passive:true});on(window,"resize",req,{passive:true});paint();
 })();
 
-/* Rechner */
-(function(){
-  var hrs=$("hrs"),out=$("hrsOut"),yh=$("yearH"),yd=$("yearD");
-  if(!hrs)return;
-  function calc(){
-    var h=parseInt(hrs.value,10);if(!isFinite(h))h=8;
-    out.textContent=h;yh.textContent=num(h*52);yd.textContent=num(Math.round(h*52/8));
-  }
-  on(hrs,"input",calc);on(hrs,"change",calc);calc();
-})();
-
 /* Agentenfluss */
 (function(){
   var inbox=$("inbox"),done=$("done"),core=$("core"),cs=$("coreStatus"),cnt=$("flowCount");
@@ -135,147 +124,6 @@ try{$("yr").textContent=new Date().getFullYear()}catch(e){}
       }
     }catch(e){if(cs)cs.textContent="bereit"}
   })();
-})();
-
-/* Vier Systeme */
-(function(){
-  var tabs=[].slice.call(d.querySelectorAll(".tab")),body=$("stageBody"),title=$("stageTitle"),stage=$("stage");
-  if(!tabs.length||!body||!stage)return;
-  var NAMES=["Persönlicher Assistent","Betriebsgedächtnis","Kommandozentrale","Agententeam"];
-  var run=0,cur=0,picked=false,vis={on:true};
-  function alive(id){return id===run&&vis.on}
-
-  async function dChat(id){
-    var box=el("div","chat");body.append(box);
-    var S=[["me","Was steht heute an?"],["ai","Drei Termine. Wichtig: Das Angebot für Familie Wagner läuft morgen ab. Seit 9 Tagen keine Antwort."],["me","Fass bitte freundlich nach."],["ai","Entwurf liegt bereit:","„Guten Tag Frau Wagner, unser Angebot vom 28.11. gilt noch bis morgen. Haben Sie Fragen dazu? Ich rufe Sie gern an.“"],["me","Welche Ziegel hatten wir bei Becker?"],["ai","Flachdachpfanne Anthrazit, 186 m². Quelle: Angebot_Becker_2025.pdf, Seite 2."]];
-    for(var i=0;i<S.length;i++){
-      if(S[i][0]==="ai"){var ty=el("div","msg ai typing");ty.append(el("i"),el("i"),el("i"));box.append(ty);await sleep(1250);if(!alive(id))return;ty.remove()}
-      var m=el("div","msg "+S[i][0],S[i][1]);if(S[i][2])m.append(el("blockquote","",S[i][2]));box.append(m);
-      await sleep(S[i][0]==="me"?820:1020);if(!alive(id))return;
-    }
-    var a=el("div","acts"),b1=el("button","ap","Freigeben und senden"),b2=el("button","","Ändern");
-    b1.type="button";b2.type="button";a.append(b1,b2);box.append(a);
-    var fired=false;
-    function ok(){if(fired)return;fired=true;a.replaceWith(el("div","sent","Gesendet. Wiedervorlage in 3 Tagen."))}
-    on(b1,"click",ok);on(b2,"click",function(){b2.textContent="Im Live-System öffnet sich hier der Editor"});
-    await sleep(1600);if(!alive(id))return;b1.classList.add("pulse");
-    await sleep(2100);if(!alive(id))return;ok();
-    await sleep(2400);return alive(id);
-  }
-  async function dSearch(id){
-    var w=el("div");body.append(w);
-    var bar=el("div","sbar2"),q=el("span"),car=el("span","caret"),NS="http://www.w3.org/2000/svg";
-    var ic=d.createElementNS(NS,"svg");ic.setAttribute("width","16");ic.setAttribute("height","16");ic.setAttribute("viewBox","0 0 24 24");ic.setAttribute("aria-hidden","true");
-    var p=d.createElementNS(NS,"path");p.setAttribute("d","M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.3-4.3");p.setAttribute("fill","none");p.setAttribute("stroke","#ABA59C");p.setAttribute("stroke-width","1.6");p.setAttribute("stroke-linecap","round");
-    ic.append(p);bar.append(ic,q,car);w.append(bar);
-    var txt="Welche Ziegel hatten wir bei Familie Becker?";
-    for(var i=0;i<txt.length;i++){q.textContent+=txt.charAt(i);await sleep(38);if(!alive(id))return}
-    car.remove();
-    var st=el("div","sst","durchsucht Angebote, Mails, Notizen …");w.append(st);
-    await sleep(1450);if(!alive(id))return;
-    st.textContent="3 Treffer · 0,8 Sekunden";
-    var an=el("div","ans");
-    an.append(el("p","","Flachdachpfanne in Anthrazit, 186 m². Verbaut im Oktober 2025. Bestellt über den Baustoffhandel in Mannheim."));
-    an.append(el("div","mono","Quellen"));
-    var src=el("div","srcs");
-    ["Angebot_Becker_2025.pdf · S. 2","Mail an Becker · 14.10.2025","Baustellennotiz · 22.10.2025"].forEach(function(s,j){
-      var c=el("span","src",s);c.style.animationDelay=(.25+j*.22)+"s";src.append(c);
-    });
-    an.append(src);w.append(an);
-    await sleep(5000);return alive(id);
-  }
-  async function dDash(id){
-    var g=el("div","dash");body.append(g);
-    var h=el("div","dhd"),hl=el("div"),dt="";
-    try{dt=new Date().toLocaleDateString("de-DE",{weekday:"long",day:"numeric",month:"long"})}catch(e){dt="heute"}
-    hl.append(el("b","","Guten Morgen"),el("small","",dt));
-    h.append(hl,el("span","pill","3 Agenten aktiv"));g.append(h);
-    function card(t,x){var c=el("div","dcard"),h4=el("h4");h4.append(el("span","",t));if(x)h4.append(el("span","",x));c.append(h4);g.append(c);return c}
-    var c1=card("Heute");
-    [["08:00","Baustelle Schillerstr."],["11:30","Aufmaß Fam. Becker"],["15:00","Lieferung Ziegel"]].forEach(function(r){
-      var row=el("div","row"),l=el("span","",r[1]);l.style.flex="1";row.append(el("span","tm",r[0]),l);c1.append(row);
-    });
-    var c2=card("Agenten"),sts=[];
-    [["Posteingang","14 sortiert"],["Nachfassen","läuft"],["Buchhaltung","6 abgelegt"]].forEach(function(r){
-      var row=el("div","row"),s=el("span","st",r[1]);
-      if(r[1]==="läuft")s.classList.add("run");
-      row.append(el("span","",r[0]),s);sts.push(s);c2.append(row);
-    });
-    var c3=card("Offene Angebote"),big=el("div","big","0 €");
-    c3.append(big,el("div","row","7 Angebote · 2 laufen diese Woche ab"));
-    var c4=card("Erledigt diese Woche","63"),bars=el("div","bars"),H=[46,72,58,88,64],is=[];
-    ["Mo","Di","Mi","Do","Fr"].forEach(function(x){var col=el("div"),i=el("i");is.push(i);col.append(i,el("span","",x));bars.append(col)});
-    c4.append(bars);
-    var c5=card("Projekte");c5.style.gridColumn="1/-1";
-    var tr=[];
-    [["Sanierung Becker",72],["Neubau Kraus",38],["Wartung Q1",15]].forEach(function(p){
-      var r=el("div","row");r.append(el("span","",p[0]),el("span","st",p[1]+" %"));
-      var t=el("div","trk"),i=el("i");t.append(i);tr.push([i,p[1]]);c5.append(r,t);
-    });
-    [].forEach.call(g.querySelectorAll(".dcard"),function(c,j){c.style.animationDelay=(j*.1)+"s"});
-    await sleep(420);if(!alive(id))return;
-    is.forEach(function(i,j){i.style.height=H[j]+"%"});
-    tr.forEach(function(t){t[0].style.width=t[1]+"%"});
-    var target=48300,t0=0;
-    await new Promise(function(res){
-      requestAnimationFrame(function step(now){
-        if(!t0)t0=now;
-        var p=Math.min(1,(now-t0)/1500);
-        big.textContent=num(Math.round(target*(1-Math.pow(1-p,3))))+" €";
-        if(p<1&&alive(id))requestAnimationFrame(step);else res();
-      });
-    });
-    var cyc=[["15 sortiert","läuft","6 abgelegt"],["15 sortiert","2 vorbereitet","läuft"],["16 sortiert","2 vorbereitet","7 abgelegt"]];
-    for(var n=0;n<cyc.length;n++){
-      await sleep(1500);if(!alive(id))return;
-      sts.forEach(function(s,j){s.textContent=cyc[n][j];s.classList.toggle("run",cyc[n][j]==="läuft")});
-    }
-    await sleep(2000);return alive(id);
-  }
-  async function dTeam(id){
-    var N=[["D","Dirigent"],["R","Recherche"],["E","Entwurf"],["P","Prüfung"],["S","Sie"],["✓","Geplant"]];
-    var pipe=el("div","pipe"),nodes=[];
-    N.forEach(function(n,j){var x=el("div","node"+(j===4?" you":""));x.append(el("div","c",n[0]),el("span","",n[1]));nodes.push(x);pipe.append(x)});
-    var log=el("div","log");body.append(pipe,log);
-    var L=[["Dirigent","Auftrag „Newsletter Dezember“ verteilt"],["Recherche","5 passende Themen aus Ihren Projekten gefunden"],["Entwurf","Text fertig · 410 Wörter · im Ton Ihres Betriebs"],["Prüfung","2 Korrekturen · Fakten geprüft · Datenschutz ok"],["Sie","Wartet auf Ihre Freigabe …"],["System","Freigegeben · Versand Di 09:00 geplant"]];
-    for(var j=0;j<N.length;j++){
-      nodes.forEach(function(x,k){x.classList.toggle("on",k===j);x.classList.toggle("done",k<j)});
-      var r=el("div");r.append(el("b","",L[j][0]),d.createTextNode(L[j][1]));log.append(r);
-      await sleep(j===4?2600:1300);if(!alive(id))return;
-    }
-    nodes.forEach(function(x){x.classList.remove("on");x.classList.add("done")});
-    await sleep(2400);return alive(id);
-  }
-  var DEMOS=[dChat,dSearch,dDash,dTeam];
-
-  async function show(i,byUser){
-    if(byUser)picked=true;
-    cur=i;var id=++run;
-    tabs.forEach(function(t,k){t.setAttribute("aria-selected",k===i?"true":"false");t.tabIndex=k===i?0:-1});
-    stage.setAttribute("aria-labelledby","tab"+i);
-    title.textContent=NAMES[i];
-    while(body.firstChild)body.removeChild(body.firstChild);
-    var fin=false;
-    try{fin=await DEMOS[i](id)}catch(e){fin=false}
-    if(!alive(id))return;
-    if(fin)show(picked?i:(i+1)%DEMOS.length,false);
-  }
-  tabs.forEach(function(t,k){
-    on(t,"click",function(){show(k,true)});
-    on(t,"keydown",function(e){
-      var n=(e.key==="ArrowDown"||e.key==="ArrowRight")?1:(e.key==="ArrowUp"||e.key==="ArrowLeft")?-1:0;
-      if(!n)return;e.preventDefault();
-      var j=(k+n+tabs.length)%tabs.length;tabs[j].focus();show(j,true);
-    });
-  });
-  if(hasIO){
-    var started=false;
-    new IntersectionObserver(function(es){
-      var was=vis.on;vis.on=es[0].isIntersecting;
-      if(vis.on&&!started){started=true;show(0,false);return}
-      if(vis.on&&!was)show(cur,false);
-    },{threshold:.2}).observe(stage);
-  }else{show(0,false)}
 })();
 
 /* Tools */
@@ -430,13 +278,13 @@ try{$("yr").textContent=new Date().getFullYear()}catch(e){}
   function mkCheck(box){
     var q=14,row=el("div","lpcmp"),res=el("div","lpres"),ctl=el("div","lprow"),minus=el("button","lpb","− 1"),plus=el("button","lpb","+ 1");
     minus.type="button";plus.type="button";
-    var cells=[["Angebot","12 Paletten Klinker"],["Lieferschein","12 Paletten Klinker"]],rc=el("div","lpcc"),rv=el("b");
+    var cells=[["Angebot","12 Kartons Kopierpapier"],["Lieferschein","12 Kartons Kopierpapier"]],rc=el("div","lpcc"),rv=el("b");
     cells.forEach(function(c){var x=el("div","lpcc");x.append(el("span","",c[0]),el("b","",c[1]));row.append(x)});
     rc.append(el("span","","Rechnung"),rv);row.append(rc);
     function upd(){
-      rv.textContent=q+" Paletten Klinker";
+      rv.textContent=q+" Kartons Kopierpapier";
       var diff=q-12;res.classList.toggle("bad",diff!==0);
-      res.textContent=diff===0?"Alles stimmt. Bereit zur Freigabe.":"Abweichung: "+(diff>0?"+":"")+diff+" Paletten. Bitte beim Lieferanten klären, bevor Sie zahlen.";
+      res.textContent=diff===0?"Alles stimmt. Bereit zur Freigabe.":"Abweichung: "+(diff>0?"+":"")+diff+" Kartons. Bitte beim Lieferanten klären, bevor Sie zahlen.";
       rc.classList.toggle("bad",diff!==0);
     }
     on(minus,"click",function(){if(q>0){q--;upd()}});on(plus,"click",function(){if(q<30){q++;upd()}});
@@ -541,95 +389,6 @@ try{$("yr").textContent=new Date().getFullYear()}catch(e){}
   pick(G[0].items[2],tiles[2].b);
 })();
 
-/* Social Media */
-(function(){
-  var btns=[].slice.call(d.querySelectorAll(".stp"));
-  if(btns.length){
-    var vis={on:true},picked=false,cur=0;
-    var set=function(i){cur=i;btns.forEach(function(b,k){b.setAttribute("aria-expanded",k===i?"true":"false")})};
-    btns.forEach(function(b,k){on(b,"click",function(){picked=true;set(k)})});
-    set(0);watch(btns[0].parentNode,vis);
-    if(!reduce)setInterval(function(){if(picked||!vis.on||d.hidden)return;set((cur+1)%btns.length)},4200);
-  }
-  var pb=$("pBud"),pd=$("pDays");
-  if(pb&&pd){
-    var calc=function(){
-      var b=parseInt(pb.value,10)||15,dd=parseInt(pd.value,10)||7;
-      $("pBudOut").textContent=b+" €";$("pDaysOut").textContent=dd+" Tage";
-      $("pTot").textContent=num(b*dd)+" €";$("pWeek").textContent=num(b*7)+" €";
-      $("pMeter").style.width=Math.min(100,b*dd/1500*100)+"%";
-    };
-    on(pb,"input",calc);on(pd,"input",calc);calc();
-  }
-  var rep=$("rep");
-  if(rep){
-    if(!hasIO)rep.classList.add("in");
-    else new IntersectionObserver(function(es,o){if(es[0].isIntersecting){rep.classList.add("in");o.disconnect()}},{threshold:.3}).observe(rep);
-  }
-})();
-
-/* Branchen */
-(function(){
-  var chips=$("chips"),cases=$("bcases"),flow=$("bflow");
-  if(!chips||!cases||!flow)return;
-  var B={
-   "Handwerk":[["Kundenanfrage per Mail oder Formular","Antwortentwurf mit Terminvorschlag"],["Angebot ohne Rückmeldung nach 7 Tagen","Freundliche Nachfass-Mail zur Freigabe"],["Lieferantenrechnung als PDF","Abgelegt und für die Buchhaltung erfasst"],["Freitagnachmittag","Wochenbericht: Baustellen, offene Posten, Termine"]],
-   "Gastronomie":[["Reservierungsanfrage per Mail","Bestätigung oder Alternativtermin als Entwurf"],["Neue Google-Bewertung","Passende Antwort zur Freigabe"],["Lieferschein und Rechnung","Wareneingang erfasst und abgelegt"],["Sonntagabend","Wochenübersicht: Reservierungen, Bewertungen, Kosten"]],
-   "Immobilien":[["Anfrage zu einem Objekt","Vorqualifizierung und Exposé-Versand als Entwurf"],["Besichtigungswunsch","Terminvorschläge aus Ihrem Kalender"],["Neues Objekt mit Eckdaten","Erster Exposé-Text zum Überarbeiten"],["Monatsende","Eigentümer-Bericht: Anfragen, Besichtigungen, Feedback"]],
-   "Praxis und Kanzlei":[["Terminanfrage per Mail","Vorschlag aus freien Zeiten"],["Eingehende Dokumente","Der richtigen Akte zugeordnet"],["Wiederkehrende Fragen","Antwortentwürfe aus Ihren Vorlagen"],["Tagesende","Rückrufliste mit Kurznotizen"]],
-   "Handel":[["Frage zu Lieferung oder Bestellung","Antwort mit aktuellem Status als Entwurf"],["Retourenanfrage","Geprüft und mit Rücksendeschein vorbereitet"],["Neue Produkte","Produkttexte im Ton Ihres Shops"],["Jeden Morgen","Zusammenfassung: Umsatz, Bestellungen, Auffälligkeiten"]]
-  };
-  var keys=Object.keys(B),cb=[],curK=keys[0],curI=0,run=0,picked=false,vis={on:true};
-  var n1=el("div","bn b1"),n2=el("div","bn b2"),n3=el("div","bn b3"),w1=el("div","bw"),w2=el("div","bw w2");
-  var k1=el("div","k","1 · Das kommt herein"),t1=el("div","t");
-  var k2=el("div","k"),t2=el("div","t");k2.append(el("span","spin"),el("span","","2 · Der Agent arbeitet"));
-  var k3=el("div","k","3 · Das liegt bei Ihnen"),t3=el("div","t"),okr=el("div","ok"),okb=el("button","","Freigeben");okb.type="button";
-  okr.append(okb);
-  n1.append(k1,t1);n2.append(k2,t2);n3.append(k3,t3,okr);flow.append(n1,w1,n2,w2,n3);
-  function reset(){
-    [n1,n2,n3,w1,w2].forEach(function(n){n.classList.remove("on","work")});
-    t1.textContent="";t2.textContent="";t3.textContent="";okb.textContent="Freigeben";okb.classList.remove("done");okr.hidden=true;
-  }
-  async function play(k,i){
-    var my=++run,r=B[k][i];
-    function ok(){return my===run}
-    async function wait(ms){await sleep(ms);return ok()&&vis.on}
-    reset();
-    n1.classList.add("on");t1.textContent=r[0];
-    if(!await wait(900))return;
-    w1.classList.add("on");
-    if(!await wait(900))return;
-    n2.classList.add("on","work");
-    var st=["Liest die Anfrage …","Prüft Ihre Unterlagen und Regeln …","Schreibt den Entwurf …"];
-    for(var j=0;j<st.length;j++){t2.textContent=st[j];if(!await wait(900))return}
-    n2.classList.remove("work");t2.textContent="Entwurf fertig.";w2.classList.add("on");
-    if(!await wait(800))return;
-    n3.classList.add("on");t3.textContent=r[1];okr.hidden=false;
-    function fin(){if(okb.classList.contains("done"))return;okb.classList.add("done");okb.textContent="Erledigt"}
-    on(okb,"click",function(){if(ok())fin()},{once:true});
-    if(!await wait(2200))return;fin();
-    if(!await wait(2600))return;
-    if(!picked)next();
-  }
-  function paint(){
-    while(cases.firstChild)cases.removeChild(cases.firstChild);
-    B[curK].forEach(function(r,j){
-      var b=el("button","bcase");b.type="button";b.setAttribute("aria-pressed",j===curI?"true":"false");
-      b.append(el("span","n","0"+(j+1)),el("span","",r[0]));
-      on(b,"click",function(){picked=true;curI=j;paint();play(curK,curI)});
-      cases.append(b);
-    });
-  }
-  function next(){curI=(curI+1)%B[curK].length;paint();play(curK,curI)}
-  keys.forEach(function(k){
-    var c=el("button","chip",k);c.type="button";c.setAttribute("role","tab");
-    on(c,"click",function(){picked=false;curK=k;curI=0;cb.forEach(function(x){x.setAttribute("aria-selected",x===c?"true":"false")});paint();play(curK,curI)});
-    cb.push(c);chips.append(c);
-  });
-  cb[0].setAttribute("aria-selected","true");
-  paint();reset();watch(flow,vis);
-  if(hasIO)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();play(curK,curI)}},{threshold:.3}).observe(flow);else play(curK,curI);
-})();
 })();
 
 /* Einwilligung und Reichweitenmessung (Google Tag Manager erst nach Zustimmung, wie auf der bisherigen Seite) */

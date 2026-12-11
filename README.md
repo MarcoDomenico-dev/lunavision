@@ -76,7 +76,7 @@ wenn die komplette Datei geladen ist.
 |---|---|
 | Preise und Paketinhalte | `index.html`, Abschnitt `#pakete` |
 | Leistungen | `index.html`, Abschnitt `#leistungen` |
-| Telefonnummer und WhatsApp-Links | Suche nach `491572555178` in allen HTML-Dateien |
+| Telefonnummer und WhatsApp-Links | Suche nach `491752555178` in allen HTML-Dateien |
 | Farben und Schriftgrößen | `assets/css/style.css`, Block `:root` |
 | Rechtstexte | `impressum.html`, `datenschutz.html` |
 

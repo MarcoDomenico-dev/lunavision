@@ -988,3 +988,6 @@ address { font-style: normal; }
 .angebote a.k{color:#6FD3A0}.angebote a.g{color:#7AB7F0}.angebote a.i{color:#E8A94F}
 .angebote a[aria-current]{text-decoration:underline;text-underline-offset:5px}
 @media(max-width:700px){.angebote .al{flex-basis:100%;text-align:center}}
+
+.footer-flat{border-top:0;padding-top:0}
+.footnote-top{margin-top:3rem}

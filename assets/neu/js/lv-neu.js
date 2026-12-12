@@ -391,6 +391,100 @@ try{$("yr").textContent=new Date().getFullYear()}catch(e){}
 
 })();
 
+/* Wissens-Karussell, Wahrscheinlichkeits-Beispiel und Token-Beispiel */
+(function(){
+  var reduce=false;try{reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+  var track=document.getElementById("carTrack"),prev=document.getElementById("carPrev"),next=document.getElementById("carNext"),cnt=document.getElementById("carCount");
+  if(track&&prev&&next){
+    var cards=track.querySelectorAll("article");
+    var step=function(){var a=cards[0],b=cards[1];return b?b.offsetLeft-a.offsetLeft:a.offsetWidth};
+    var upd=function(){
+      var s=step(),i=Math.round(track.scrollLeft/s),vis=Math.max(1,Math.round(track.clientWidth/s));
+      var from=Math.min(cards.length,i+1),to=Math.min(cards.length,i+vis);
+      cnt.textContent=(from===to?from:from+" bis "+to)+" von "+cards.length;
+      prev.disabled=track.scrollLeft<=2;
+      next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2;
+    };
+    var go=function(d){track.scrollBy({left:d*step(),behavior:reduce?"auto":"smooth"})};
+    prev.addEventListener("click",function(){go(-1)});
+    next.addEventListener("click",function(){go(1)});
+    track.addEventListener("scroll",function(){window.requestAnimationFrame(upd)},{passive:true});
+    track.addEventListener("keydown",function(e){
+      if(e.target!==track)return;
+      if(e.key==="ArrowRight"){e.preventDefault();go(1)}else if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}
+    });
+    window.addEventListener("resize",upd);upd();
+  }
+  var G={
+    "":[["fragt",.38],["möchte",.27],["bestellt",.17],["beschwert sich",.10],["legt auf",.08]],
+    "fragt":[["nach",.50],["ob",.25],["wann",.15],["wie",.10]],
+    "möchte":[["einen",.40],["ein",.25],["den",.20],["wissen",.15]],
+    "bestellt":[["einen",.35],["zwei",.25],["das",.22],["nichts",.18]],
+    "beschwert sich":[["über",.60],["bei",.25],["laut",.15]],
+    "legt auf":[[".",.70],["sofort",.20],["wieder",.10]]
+  };
+  var simText=document.getElementById("simText"),bars=document.getElementById("simBars"),temp=document.getElementById("simTemp"),tl=document.getElementById("simTLabel");
+  if(simText&&bars&&temp){
+    var START="Der Kunde ruft an und",words=[],depth=0;
+    var tval=function(){return parseInt(temp.value,10)/10};
+    var ex=document.getElementById("simExpl");
+    var label=function(){var t=tval();
+      tl.textContent="Zufälligkeit (Temperatur): "+(t<.7?"niedrig":t<1.6?"mittel":"hoch");
+      if(ex)ex.textContent=t<.7?"Niedrig: Das wahrscheinlichste Wort gewinnt fast immer. Die Balken werden sehr ungleich, die Antworten sind vorhersehbar und fast immer gleich. Gut für Fakten, Zahlen und feste Abläufe.":t<1.6?"Mittel: Die Balken zeigen die Grundwahrscheinlichkeiten, wie sie im Beispiel angelegt sind. Meist gewinnt das häufigste Wort, manchmal ein anderes. Ein Mittelweg aus Verlässlichkeit und Abwechslung.":"Hoch: Die Balken werden fast gleich lang, auch unwahrscheinliche Wörter kommen oft dran. Die Antworten sind abwechslungsreicher, aber auch eher unpassend oder falsch. Gut für Ideen und Namen, schlecht für Fakten."};
+    var probs=function(list){
+      var t=tval(),w=list.map(function(x){return Math.pow(x[1],1/t)}),s=w.reduce(function(a,b){return a+b},0);
+      return list.map(function(x,i){return [x[0],w[i]/s]});
+    };
+    var render=function(){
+      simText.textContent="";
+      simText.appendChild(document.createTextNode(START+(words.length?" ":"")));
+      words.forEach(function(w,i){var b=document.createElement("b");b.textContent=w;simText.appendChild(b);if(i<words.length-1&&words[i+1]!==".")simText.appendChild(document.createTextNode(" "))});
+      while(bars.firstChild)bars.removeChild(bars.firstChild);
+      var last=words[words.length-1],list=null;
+      if(words.length===0)list=G[""];else if(words.length===1&&G[last])list=G[last];
+      if(!list||last==="."){
+        var d=document.createElement("p");d.className="sim-note";d.textContent="Ende des Beispiels. Mit „Neu starten“ beginnen Sie von vorn.";bars.appendChild(d);return;
+      }
+      probs(list).forEach(function(x){
+        var b=document.createElement("button");b.type="button";
+        var l=document.createElement("span");l.className="l";l.textContent=x[0];
+        var tr=document.createElement("span");tr.className="tr";
+        var fi=document.createElement("span");fi.className="fi";tr.appendChild(fi);
+        var v=document.createElement("span");v.className="v";v.textContent=Math.round(x[1]*100)+" %";
+        b.appendChild(l);b.appendChild(tr);b.appendChild(v);
+        b.addEventListener("click",function(){pick(x[0])});
+        bars.appendChild(b);
+        window.requestAnimationFrame(function(){fi.style.width=(x[1]*100)+"%"});
+      });
+    };
+    var pick=function(w){words.push(w);depth++;render()};
+    document.getElementById("simDraw").addEventListener("click",function(){
+      var last=words[words.length-1],list=words.length===0?G[""]:(words.length===1?G[last]:null);
+      if(!list||last===".")return;
+      var p=probs(list),r=Math.random(),acc=0;
+      for(var i=0;i<p.length;i++){acc+=p[i][1];if(r<=acc){pick(p[i][0]);return}}
+      pick(p[p.length-1][0]);
+    });
+    document.getElementById("simReset").addEventListener("click",function(){words=[];depth=0;render()});
+    temp.addEventListener("input",function(){label();render()});
+    label();render();
+  }
+  var tIn=document.getElementById("tokIn"),tOut=document.getElementById("tokOut"),tC=document.getElementById("tokCount");
+  if(tIn&&tOut&&tC){
+    var run=function(){
+      while(tOut.firstChild)tOut.removeChild(tOut.firstChild);
+      var n=0;
+      tIn.value.split(/(\s+)/).forEach(function(part){
+        if(!part)return;
+        if(/^\s+$/.test(part)){var sp=document.createElement("span");sp.className="sp";sp.textContent="·";tOut.appendChild(sp);return}
+        for(var i=0;i<part.length;i+=4){var s=document.createElement("span");s.textContent=part.slice(i,i+4);tOut.appendChild(s);n++}
+      });
+      tC.textContent=n+(n===1?" Stück":" Stücke")+" bei "+tIn.value.length+" Zeichen";
+    };
+    tIn.addEventListener("input",run);run();
+  }
+})();
+
 /* Einwilligung und Reichweitenmessung (Google Tag Manager erst nach Zustimmung, wie auf der bisherigen Seite) */
 (function(){
   var SPEICHER="lv-consent",banner=document.getElementById("cookieBanner"),settingsBtn=document.getElementById("cookieSettingsBtn");

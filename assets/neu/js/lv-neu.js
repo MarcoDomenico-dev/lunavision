@@ -126,21 +126,6 @@ try{$("yr").textContent=new Date().getFullYear()}catch(e){}
   })();
 })();
 
-/* Tools */
-(function(){
-  var g=$("toolGrid");if(!g)return;
-  var T=[
-   ["Angebot und Rechnung",[["Angebotsrechner","Stunden, Material und Zuschläge, daraus das fertige Angebot"],["Rechnungs-Check","Rechnung, Angebot und Lieferschein im Abgleich"],["Mahn-Vorlagen","Zahlungserinnerung mit Fristen, freundlich und korrekt"],["Kalkulation","Wareneinsatz und Aufwand je Auftrag oder Gericht"]]],
-   ["Zeit und Baustelle",[["Stundenzettel","Start und Stopp je Baustelle, Wochensumme"],["Materialliste","Je Projekt abhaken, Bestellliste daraus"],["Tagesbericht","Was wurde gemacht, wer war da, was fehlt"],["Abnahmeprotokoll","Mängel und Fotos festhalten, vom Kunden bestätigt"],["Dienst- und Urlaubsplan","Wer ist wann da, ohne Zettelwirtschaft"],["Fahrtenbuch","Fahrten je Kunde und Fahrzeug"]]],
-   ["Kunden und Büro",[["Kundenkartei","Kontakte, Notizen und Wiedervorlagen"],["Textbausteine","Die wiederkehrenden Mails, fertig formuliert"],["Reservierungs- und Terminliste","Alle Termine des Tages auf einen Blick"],["Reklamations-Tracker","Jede Beschwerde mit Stand und nächstem Schritt"],["Bewertungs-QR","Direkt zur Google-Bewertung, für Aufsteller und Kassenbon"]]],
-   ["Ordnung und Sicherheit",[["Checklisten","Hygiene, Arbeitssicherheit, Übergabe: abhaken und speichern"],["Lagerbestand","Mindestmengen, Warnung bei knappen Artikeln"],["Datenanonymisierer","Kundendaten für Auswertungen pseudonymisieren, DSGVO-gerecht"],["Dokumentensuche","Verträge, Zertifikate und Fristen schnell wiederfinden"]]]
-  ];
-  T.forEach(function(grp,i){
-    var s=el("div","tg tg"+i);s.append(el("h3","",grp[0]));
-    var u=el("ul");grp[1].forEach(function(t){var li=el("li");li.append(el("b","",t[0]),el("span","",t[1]));u.append(li)});
-    s.append(u);g.append(s);
-  });
-})();
 
 /* Vorher / Nachher */
 (function(){

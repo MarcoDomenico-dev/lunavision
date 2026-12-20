@@ -366,6 +366,12 @@
  ]
 }
 </script>
+<style>
+.neon-ref{color:#5df0ff!important;font-weight:700;text-shadow:0 0 4px #00e5ff,0 0 10px #00cfff,0 0 22px #0090ff;animation:neonFlicker 3.2s infinite}
+.neon-ref:hover{color:#fff!important;text-shadow:0 0 6px #fff,0 0 16px #00e5ff,0 0 30px #00e5ff}
+@keyframes neonFlicker{0%,18%,22%,25%,53%,57%,100%{opacity:1;text-shadow:0 0 4px #00e5ff,0 0 10px #00cfff,0 0 22px #0090ff}20%,24%,55%{opacity:.45;text-shadow:none}}
+@media (prefers-reduced-motion:reduce){.neon-ref{animation:none}}
+</style>
 </head>
 
 <body>
@@ -388,7 +394,7 @@
       <a href="#leistungen" class="label">01 Leistungen</a>
       <a href="#vomfach" class="label">02 Vom Fach</a>
       <a href="#pakete" class="label">03 Pakete</a>
-      <a href="/referenzen/" class="label">04 Referenzen</a>
+      <a href="/referenzen/" class="label neon-ref">04 Referenzen</a>
       <a class="label btn-wa-sm" href="https://wa.me/491752555178?text=Hallo%20Marco%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Video-%20und%20Social-Media-Content%20f%C3%BCr%20meinen%20Betrieb." target="_blank" rel="noopener">Projekt anfragen</a>
     </nav>
 
@@ -403,7 +409,7 @@
       <a href="#vomfach" class="menu-link">Vom Fach</a>
       <a href="#pakete" class="menu-link">Pakete</a>
       <a href="#faq" class="menu-link">FAQ</a>
-      <a href="/referenzen/" class="menu-link">Referenzen</a>
+      <a href="/referenzen/" class="menu-link neon-ref">Referenzen</a>
       <a href="#kontakt" class="menu-link menu-link-accent">Kontakt</a>
     </nav>
   </div>
@@ -978,7 +984,7 @@
       <p class="label muted">&copy; <span id="jahr">2026</span> LunaVision &middot; Marco Giglio &middot; Ludwigshafen am Rhein</p>
       <nav class="footer-links" aria-label="Rechtliches">
         <a href="https://www.instagram.com/lunavision.ai" class="label" target="_blank" rel="noopener">Instagram</a>
-        <a href="/referenzen/" class="label">Referenzen</a>
+        <a href="/referenzen/" class="label neon-ref">Referenzen</a>
         <a href="/impressum.html" class="label">Impressum</a>
         <a href="/datenschutz.html" class="label">Datenschutz</a>
         <button type="button" id="cookieSettingsBtn" class="label linkish">Cookie-Einstellungen</button>

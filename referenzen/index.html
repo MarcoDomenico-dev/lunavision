@@ -360,6 +360,22 @@ footer a:hover{text-decoration:underline}
     });
   }, {threshold:.08});
 
+  /* Handy/Touch: Vorschau (stumm) startet automatisch, sobald die Karte im Bild ist */
+  var autoplay = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var card = e.target, v = card.querySelector('video');
+      if(card.classList.contains('active')) return;
+      if(e.isIntersecting){
+        if(!v.src){ v.src = v.dataset.src; }
+        v.muted = true;
+        var p = v.play(); if(p && p.catch) p.catch(function(){});
+        card.classList.add('playing');
+      } else {
+        v.pause(); card.classList.remove('playing');
+      }
+    });
+  }, {threshold:.55});
+
   all.forEach(function(card,i){
     card._d = (i%4)*70;
     loader.observe(card); reveal.observe(card);
@@ -385,6 +401,7 @@ footer a:hover{text-decoration:underline}
         else { try{ v.currentTime = previewTime(card, v); }catch(e){} }
       });
     }
+    if(!hov){ autoplay.observe(card); }
     card.addEventListener('click', function(){ activate(card); });
     card.addEventListener('keydown', function(ev){ if(ev.target===card && (ev.key==='Enter'||ev.key===' ')){ ev.preventDefault(); activate(card);} });
   });

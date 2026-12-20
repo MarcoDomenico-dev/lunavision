@@ -991,3 +991,9 @@ address { font-style: normal; }
 
 .footer-flat{border-top:0;padding-top:0}
 .footnote-top{margin-top:3rem}
+
+/* Referenzen-Link */
+.neon-ref{color:#5df0ff!important;font-weight:700;text-shadow:0 0 4px #00e5ff,0 0 10px #00cfff,0 0 22px #0090ff;animation:neonFlicker 3.2s infinite}
+.neon-ref:hover{color:#fff!important;text-shadow:0 0 6px #fff,0 0 16px #00e5ff,0 0 30px #00e5ff}
+@keyframes neonFlicker{0%,18%,22%,25%,53%,57%,100%{opacity:1;text-shadow:0 0 4px #00e5ff,0 0 10px #00cfff,0 0 22px #0090ff}20%,24%,55%{opacity:.45;text-shadow:none}}
+@media (prefers-reduced-motion:reduce){.neon-ref{animation:none}}

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lunavision – Video-Referenzen</title>
+<meta name="description" content="Videoreferenzen von Lunavision: Gastronomie, Nightclubs und AI Business. Video, Content und KI aus Ludwigshafen am Rhein.">
+<meta name="theme-color" content="#030305">
+<meta name="format-detection" content="telephone=no">
+<style>
+@property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+:root{
+  --bg:#030305; --panel:#0a0a10; --line:rgba(255,255,255,.09);
+  --blue:#00e5ff; --blue2:#2f6bff; --red:#ff2a55; --red2:#ff6a3d; --purple:#b44dff; --purple2:#ff3df2;
+  --text:#f2f3f8; --muted:#9a9db0;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* Fortschrittsbalken */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,var(--blue),var(--purple),var(--red));box-shadow:0 0 12px var(--purple),0 0 24px var(--blue)}
+
+/* Navigation */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,48px);background:rgba(3,3,5,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em;font-size:1.05rem}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 10px var(--blue),0 0 22px var(--blue)}
+.navlinks{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.navlinks a{padding:8px 14px;border-radius:999px;font-size:.88rem;color:var(--muted);border:1px solid transparent;transition:.25s}
+.navlinks a:hover{color:#fff;border-color:var(--c);box-shadow:0 0 14px -2px var(--c),inset 0 0 12px -6px var(--c)}
+.navlinks a[data-c=red]{--c:var(--red)} .navlinks a[data-c=purple]{--c:var(--purple)} .navlinks a[data-c=blue]{--c:var(--blue)} .navlinks a[data-c=pink]{--c:var(--purple2)}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:130px clamp(20px,6vw,90px) 90px;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 45%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 80% 70% at 50% 45%,#000 20%,transparent 75%)}
+.blob{position:absolute;z-index:-1;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:34vw;height:34vw;max-width:460px;max-height:460px;left:-10%;top:14%;background:var(--blue2);opacity:.2}
+.b2{width:40vw;height:40vw;max-width:560px;max-height:560px;right:-6%;top:-6%;background:var(--purple);animation-delay:-6s;opacity:.42}
+.b3{width:36vw;height:36vw;max-width:520px;max-height:520px;right:14%;bottom:-14%;background:var(--red);animation-delay:-11s;opacity:.18}
+@keyframes drift{to{transform:translate(6vw,-4vh) scale(1.15)}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--blue);text-shadow:0 0 12px rgba(0,229,255,.7);margin-bottom:22px}
+.eyebrow::before{content:"";width:38px;height:2px;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+h1{font-size:clamp(2.9rem,9.2vw,8.2rem);line-height:.95;font-weight:800;letter-spacing:-.035em}
+h1 .l{display:block}
+.neon-b{color:#fff;text-shadow:0 0 6px rgba(0,229,255,.9),0 0 22px rgba(0,229,255,.8),0 0 60px rgba(47,107,255,.8)}
+.neon-p{color:#fff;text-shadow:0 0 6px rgba(180,77,255,.95),0 0 22px rgba(180,77,255,.85),0 0 60px rgba(255,61,242,.6)}
+.neon-r{color:#fff;text-shadow:0 0 6px rgba(255,42,85,.95),0 0 22px rgba(255,42,85,.85),0 0 60px rgba(255,106,61,.6)}
+.flick{animation:flick 6s infinite}
+@keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
+.lead{max-width:640px;margin-top:30px;font-size:clamp(1.02rem,1.6vw,1.25rem);color:#c5c8d8}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:.96rem;border:1px solid var(--c);color:#fff;background:rgba(255,255,255,.02);box-shadow:0 0 18px -4px var(--c),inset 0 0 18px -10px var(--c);transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 30px -2px var(--c),inset 0 0 26px -8px var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.btn.blue{--c:var(--blue)} .btn.purple{--c:var(--purple)} .btn.red{--c:var(--red)} .btn.pink{--c:var(--purple2)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:54px}
+.stat b{display:block;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;letter-spacing:-.02em}
+.stat:nth-child(1) b{color:var(--blue);text-shadow:0 0 18px rgba(0,229,255,.6)}
+.stat:nth-child(2) b{color:var(--purple);text-shadow:0 0 18px rgba(180,77,255,.6)}
+.stat:nth-child(3) b{color:var(--red);text-shadow:0 0 18px rgba(255,42,85,.6)}
+.stat:nth-child(4) b{color:#fff;text-shadow:0 0 18px rgba(255,255,255,.4)}
+.stat span{font-size:.82rem;color:var(--muted);letter-spacing:.04em}
+.scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.35);border-radius:14px}
+.scroll::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--blue);box-shadow:0 0 8px var(--blue);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(16px)}}
+
+/* Sektionen */
+section.cat{position:relative;padding:clamp(70px,10vw,130px) clamp(16px,5vw,72px) clamp(40px,6vw,80px);max-width:1500px;margin:0 auto;--acc:var(--blue);--acc2:var(--blue2);--rgb:0,229,255}
+section.cat.red{--acc:var(--red);--acc2:var(--red2);--rgb:255,42,85}
+section.cat.purple{--acc:var(--purple);--acc2:var(--purple2);--rgb:180,77,255}
+section.cat.blue{--acc:var(--blue);--acc2:var(--blue2);--rgb:0,229,255}
+section.cat.pink{--acc:var(--purple2);--acc2:var(--purple);--rgb:255,61,242}
+.grid.sonst{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));max-width:900px}
+section.cat::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:min(900px,90%);height:1px;background:linear-gradient(90deg,transparent,var(--acc),transparent);box-shadow:0 0 22px var(--acc)}
+.sec-head{display:flex;align-items:flex-end;gap:clamp(14px,3vw,36px);flex-wrap:wrap;margin-bottom:46px}
+.num{font-size:clamp(3.4rem,9vw,7rem);font-weight:800;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--acc);text-shadow:0 0 26px rgba(var(--rgb),.55);opacity:.9}
+.sec-head h2{font-size:clamp(2rem,5.4vw,4rem);font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff;text-shadow:0 0 8px rgba(var(--rgb),.9),0 0 30px rgba(var(--rgb),.7),0 0 70px rgba(var(--rgb),.45)}
+.sec-head p{flex-basis:100%;max-width:620px;color:var(--muted);margin-top:6px}
+.sub{display:flex;align-items:center;gap:14px;margin:60px 0 22px;font-size:.82rem;letter-spacing:.28em;text-transform:uppercase;color:var(--acc);text-shadow:0 0 12px rgba(var(--rgb),.7)}
+.sub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(var(--rgb),.6),transparent)}
+.sub:first-of-type{margin-top:0}
+
+.grid{display:grid;gap:clamp(14px,2vw,26px);grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.grid.feat{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.grid.gastro{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));max-width:1060px}
+.dur:empty{display:none}
+
+/* Karten */
+.card{position:relative;border-radius:var(--r);background:var(--panel);cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1);isolation:isolate;opacity:0;transform:translateY(26px);--mx:50%;--my:50%}
+.card.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.card::before{content:"";position:absolute;inset:-1px;border-radius:calc(var(--r) + 1px);z-index:-1;background:conic-gradient(from var(--a),transparent 0 55%,var(--acc) 75%,var(--acc2) 90%,transparent 100%);opacity:.0;transition:opacity .3s;animation:spin 4s linear infinite}
+.card::after{content:"";position:absolute;inset:0;border-radius:var(--r);border:1px solid var(--line);pointer-events:none;transition:.3s}
+@keyframes spin{to{--a:360deg}}
+.card:hover{transform:translateY(-6px)}
+.card:hover::before{opacity:1}
+.card:hover::after{border-color:transparent}
+.card .glow{position:absolute;inset:0;border-radius:var(--r);pointer-events:none;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(var(--rgb),.16),transparent 60%);opacity:0;transition:opacity .3s;z-index:3}
+.card:hover .glow{opacity:1}
+.media{position:relative;aspect-ratio:16/9;border-radius:var(--r) var(--r) 0 0;overflow:hidden;background:#000}
+.gastro .media{aspect-ratio:4/5}
+.feat .media{aspect-ratio:16/9}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.play{position:absolute;left:50%;top:50%;z-index:2;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--acc);background:rgba(0,0,0,.45);backdrop-filter:blur(4px);box-shadow:0 0 18px rgba(var(--rgb),.7),inset 0 0 14px rgba(var(--rgb),.35);transition:.3s}
+.play svg{width:22px;height:22px;margin-left:3px;fill:#fff;filter:drop-shadow(0 0 6px rgba(var(--rgb),1))}
+.card:hover .play{transform:scale(1.14);box-shadow:0 0 34px rgba(var(--rgb),.95),inset 0 0 18px rgba(var(--rgb),.5)}
+.card.playing .play{opacity:0}
+.card.active{cursor:default;transform:none}
+.card.active .play,.card.active .dur,.card.active .tag,.card.active .glow{display:none}
+.dur{position:absolute;left:12px;top:12px;z-index:2;font-size:.76rem;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.14);letter-spacing:.04em}
+.tag{position:absolute;right:12px;top:12px;z-index:2;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:5px 10px;border-radius:999px;color:#fff;background:rgba(0,0,0,.55);border:1px solid var(--acc);box-shadow:0 0 14px -2px var(--acc)}
+.info{padding:16px 18px 18px;position:relative;z-index:1}
+.info h3{font-size:1.06rem;font-weight:700;letter-spacing:-.01em}
+.feat .info h3{font-size:1.35rem}
+.info p{margin-top:4px;font-size:.88rem;color:var(--muted)}
+
+/* Kontakt */
+.contact{position:relative;margin:clamp(50px,8vw,110px) auto 0;max-width:1200px;padding:clamp(42px,7vw,90px) clamp(20px,5vw,70px);text-align:center;border-radius:28px;overflow:hidden;isolation:isolate;border:1px solid rgba(180,77,255,.45);box-shadow:0 0 60px -10px rgba(180,77,255,.55),inset 0 0 80px -40px rgba(0,229,255,.5)}
+.contact::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 90% at 15% 0%,rgba(47,107,255,.14),transparent 60%),radial-gradient(60% 90% at 90% 100%,rgba(255,42,85,.14),transparent 60%),#07070c}
+.contact h2{font-size:clamp(1.9rem,5vw,3.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.contact p{max-width:560px;margin:18px auto 0;color:#c5c8d8}
+.contact .cta-row{justify-content:center}
+footer{padding:50px 20px 60px;text-align:center;color:var(--muted);font-size:.84rem}
+footer a{color:var(--blue);text-shadow:0 0 10px rgba(0,229,255,.5)}
+footer a:hover{text-decoration:underline}
+
+/* Lightbox */
+#lb{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;padding:clamp(14px,3vw,40px);background:rgba(0,0,0,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#lb.open{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+#lb .box{position:relative;max-width:min(1200px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px}
+#lb video{max-width:100%;max-height:78vh;max-height:78dvh;border-radius:14px;background:#000;border:1px solid rgba(var(--rgb),.7);box-shadow:0 0 50px -6px rgba(var(--rgb),.8)}
+#lb .cap{text-align:center}
+#lb .cap b{display:block;font-size:1.15rem}
+#lb .cap span{color:var(--muted);font-size:.9rem}
+#lb .x,#lb .nv{position:absolute;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);font-size:1.4rem;transition:.2s;z-index:3}
+#lb .x:hover,#lb .nv:hover{border-color:var(--c);box-shadow:0 0 18px var(--c);color:#fff}
+#lb .x{top:clamp(10px,2vw,24px);right:clamp(10px,2vw,24px)}
+#lb .nv{top:50%;margin-top:-23px}
+#lb .prev{left:clamp(8px,2vw,26px)} #lb .next{right:clamp(8px,2vw,26px)}
+#lb{--c:var(--blue);--rgb:0,229,255}
+
+@media (max-width:640px){
+  .navlinks{gap:0;flex-wrap:nowrap}
+  .navlinks a{padding:7px 9px;font-size:.78rem;white-space:nowrap}
+  .navlinks a[href="#kontakt"]{display:none}
+  .brand span{display:none}
+  .play{width:52px;height:52px;margin:-26px 0 0 -26px}
+  #lb .nv{top:auto;bottom:18px;margin:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .card{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <a href="#top" class="brand"><i></i><span>lunavision</span></a>
+  <div class="navlinks">
+    <a href="#gastronomie" data-c="red">Gastronomie</a>
+    <a href="#nightclubs" data-c="purple">Nightclubs</a>
+    <a href="#ai-business" data-c="blue">AI Business</a>
+    <a href="#sonstiges" data-c="pink">Sonstiges</a>
+    <a href="#kontakt" data-c="blue">Kontakt</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="eyebrow">Video-Referenzen</div>
+  <h1>
+    <span class="l neon-b">Video.</span>
+    <span class="l neon-p flick">Content.</span>
+    <span class="l neon-r">KI.</span>
+  </h1>
+  <p class="lead">Gastronomie, Nightlife und KI-Projekte: eine Auswahl meiner Arbeiten aus über zehn Jahren. Zum Abspielen einfach ein Video anklicken.</p>
+  <div class="cta-row">
+    <a class="btn red" href="#gastronomie">Gastronomie</a>
+    <a class="btn purple" href="#nightclubs">Nightclubs</a>
+    <a class="btn blue" href="#ai-business">AI Business</a>
+    <a class="btn pink" href="#sonstiges">Sonstiges</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b data-count="13">13</b><span>Jahre Kamera &amp; Schnitt</span></div>
+    <div class="stat"><b data-count="10">10</b><span>Jahre Gastronomie</span></div>
+    <div class="stat"><b id="vcount">21</b><span>Videos auf dieser Seite</span></div>
+    <div class="stat"><b>4</b><span>Bereiche</span></div>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="cat red" id="gastronomie">
+    <div class="sec-head">
+      <div class="num">01</div>
+      <h2>Gastronomie</h2>
+      <p>Food und Betriebe im Hochformat, gemacht für Instagram, Facebook und Co. <a href="https://lunavision.org/gastro/" target="_blank" rel="noopener" style="color:var(--red);text-shadow:0 0 10px rgba(255,42,85,.6)">Mehr zu Gastro-Videos →</a></p>
+    </div>
+    <div class="grid gastro" data-grid="gastro"></div>
+  </section>
+
+  <section class="cat purple" id="nightclubs">
+    <div class="sec-head">
+      <div class="num">02</div>
+      <h2>Nightclubs</h2>
+      <p>Bandclips, Trailer und Event-Videos aus Clubs und von der Bühne.</p>
+    </div>
+    <div class="sub">Highlights</div>
+    <div class="grid feat" data-grid="night-feat"></div>
+    <div class="sub">Weitere Nightlife-Referenzen</div>
+    <div class="grid" data-grid="night"></div>
+  </section>
+
+  <section class="cat blue" id="ai-business">
+    <div class="sec-head">
+      <div class="num">03</div>
+      <h2>AI Business</h2>
+      <p>Eigene KI-Projekte und Automatisierungen, als Video-Demo vorgestellt.</p>
+    </div>
+    <div class="grid" data-grid="ai"></div>
+  </section>
+
+  <section class="cat pink" id="sonstiges">
+    <div class="sec-head">
+      <div class="num">04</div>
+      <h2>Sonstiges</h2>
+      <p>Weitere Trailer und Clips.</p>
+    </div>
+    <div class="grid sonst" data-grid="sonst"></div>
+  </section>
+
+  <div class="contact" id="kontakt">
+    <h2><span class="neon-b">Dein Betrieb.</span> <span class="neon-p">Dein Video.</span></h2>
+    <p>Du willst auch so ein Video? Schreib mir kurz, worum es geht.<br>WhatsApp: +49 175 2555178</p>
+    <div class="cta-row">
+      <a class="btn blue" href="mailto:info@lunavision.org">info@lunavision.org</a>
+      <a class="btn red" href="https://wa.me/491752555178" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn purple" href="https://lunavision.org/gastro/" target="_blank" rel="noopener">Mehr zu Gastro-Videos</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 Lunavision · Marco Giglio · Ludwigshafen am Rhein<br>
+  Impressum und Datenschutz auf <a href="https://lunavision.org/" target="_blank" rel="noopener">lunavision.org</a>
+</footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Video">
+  <button class="x" aria-label="Schließen">✕</button>
+  <button class="nv prev" aria-label="Zurück">‹</button>
+  <button class="nv next" aria-label="Weiter">›</button>
+  <div class="box">
+    <video controls playsinline></video>
+    <div class="cap"><b></b><span></span></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var L = 'https://lunavision.org/assets/video/';
+  var DATA = {
+    'gastro': {tag:'', items:[
+      {t:'Asia Demo', m:'Food im Hochformat', src:L+'reel-asia-demo.mp4'},
+      {t:'Grillwerk by Ilja', m:'Promotion', src:L+'reel-grillwerk.mp4'},
+      {t:'Mittelrheinstrand Lounge', m:'Instagram-Clip mit Grafik', src:'videos/Mittelrheinstrand-Lounge.mp4', poster:'posters/Mittelrheinstrand-Lounge.jpg'}
+    ]},
+    'night-feat': {tag:'Highlight', items:[
+      {t:'MDG – Bandclips', m:'Bandclips', src:'videos/MDG-Bandclips.mp4', poster:'posters/MDG-Bandclips.jpg'},
+      {t:'MDG – Referenz-Clip', m:'Bandclips', src:'videos/MDG-Bandclips-Referenz.mp4', poster:'posters/MDG-Bandclips-Referenz.jpg'}
+    ]},
+    'night': {tag:'', items:[
+      {t:'Agostea – Trailer', m:'Dezember 2019', src:'videos/Agostea-Trailer.mp4', poster:'posters/Agostea-Trailer.jpg'},
+      {t:'Gogo Girls – Agostea Karlsruhe', m:'Karlsruhe', src:'videos/Gogo-Girls-Agostea-Karlsruhe.mp4', poster:'posters/Gogo-Girls-Agostea-Karlsruhe.jpg'},
+      {t:'Mia Julia – N8rausch', m:'Dezember 2017', src:'videos/Mia-Julia-N8rausch-2017.mp4', poster:'posters/Mia-Julia-N8rausch-2017.jpg'},
+      {t:'DJ Tomekk', m:'Clip', src:'videos/DJ-Tomekk.mp4', poster:'posters/DJ-Tomekk.jpg'},
+      {t:'Ostblock – N8rausch Simmern', m:'Simmern', src:'videos/Ostblock-N8rausch-Simmern.mp4', poster:'posters/Ostblock-N8rausch-Simmern.jpg'},
+      {t:'Sommerfield Bookings', m:'Köln', src:'videos/Sommerfield-Bookings-Koeln.mp4', poster:'posters/Sommerfield-Bookings-Koeln.jpg'},
+      {t:'DJ Pey – Adlib', m:'Dezember 2019', src:'videos/DJ-Pey-Adlib.mp4', poster:'posters/DJ-Pey-Adlib.jpg'},
+      {t:'2000er – Instagram-Clip', m:'Instagram', src:'videos/2000er-Instagram-Clip.mp4', poster:'posters/2000er-Instagram-Clip.jpg'}
+    ]},
+    'sonst': {tag:'', items:[
+      {t:'Greenline – Trailer', m:'Instagram-Clip', src:'videos/Greenline-Instagram-Clip.mp4', poster:'posters/Greenline-Instagram-Clip.jpg'},
+      {t:'Bastian Tour – Trailer', m:'Trailer', src:'videos/Bastian-Tour-Trailer.mp4', poster:'posters/Bastian-Tour-Trailer.jpg'}
+    ]},
+    'ai': {tag:'', items:[
+      {t:'NEXORA Lieferassistent', m:'KI-Lieferassistent für Lieferprobleme', src:'https://nexora-lieferassistent-demo.pages.dev/video.mp4', poster:'posters/NEXORA-Lieferassistent.jpg'},
+      {t:'Agent Office', m:'KI-Marketingabteilung als 3D-Office', src:'https://agent-office-demo-703.pages.dev/video.mp4'},
+      {t:'n8n Musteranfrage-Automation', m:'Workflow-Automatisierung mit n8n', src:'https://n8n-musteranfrage-automation.pages.dev/video.mp4', at:38},
+      {t:'Real Estate Lead Scraper', m:'Lead-Dashboard für Immobilienmakler', src:'https://real-estate-lead-scraper.pages.dev/video.mp4'},
+      {t:'NicerData', m:'DSGVO-konformes Pseudonymisieren im Browser', src:'https://nicerdata-demo.pages.dev/video.mp4'},
+      {t:'MotionForge', m:'Agentensystem für Motion-Videos', src:'https://motionforge-demo.pages.dev/video.mp4'}
+    ]}
+  };
+
+  var total = 0, all = [];
+  var PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  /* Vorschaubild bei Videos ohne eigenes Poster: feste Sekunde (at) oder 25 % der Laufzeit */
+  function previewTime(card, v){
+    if(card._item.at) return card._item.at;
+    return Math.min(Math.max(v.duration * 0.25, 1), 20);
+  }
+  function fmt(s){ s=Math.round(s); var m=Math.floor(s/60), r=s%60; return m+':'+(r<10?'0':'')+r; }
+
+  Object.keys(DATA).forEach(function(key){
+    var host = document.querySelector('[data-grid="'+key+'"]');
+    var group = DATA[key];
+    group.items.forEach(function(it, idx){
+      total++;
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.tabIndex = 0;
+      card.setAttribute('role','button');
+      card.setAttribute('aria-label', it.t + ' abspielen');
+      card.innerHTML =
+        '<div class="media">'+
+          '<video muted loop playsinline preload="none"'+(it.poster?' poster="'+it.poster+'"':'')+'></video>'+
+          (group.tag?'<span class="tag">'+group.tag+'</span>':'')+
+          '<span class="play">'+PLAY+'</span>'+
+          '<span class="dur"></span>'+
+        '</div>'+
+        '<div class="info"><h3></h3><p></p></div>'+
+        '<div class="glow"></div>';
+      card.querySelector('h3').textContent = it.t;
+      card.querySelector('p').textContent = it.m || '';
+      var v = card.querySelector('video');
+      v.dataset.src = it.src;
+      card._item = it; card._section = card.closest('section');
+      host.appendChild(card);
+      all.push(card);
+    });
+  });
+  document.getElementById('vcount').textContent = total;
+
+  /* Lazy Laden: Metadaten + erstes Bild erst kurz vor dem Sichtbereich */
+  var loader = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var card = e.target, v = card.querySelector('video');
+      loader.unobserve(card);
+      var src = v.dataset.src;
+      v.preload = 'metadata';
+      v.src = src;
+      v.addEventListener('loadedmetadata', function(){
+        if(isFinite(v.duration)){
+          card.querySelector('.dur').textContent = fmt(v.duration);
+          if(!card._item.poster){ try{ v.currentTime = previewTime(card, v); }catch(e){} }
+        }
+      }, {once:true});
+    });
+  }, {rootMargin:'400px 0px'});
+
+  /* Einblenden beim Scrollen */
+  var reveal = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){ setTimeout(function(){ e.target.classList.add('in'); }, (e.target._d||0)); reveal.unobserve(e.target); }
+    });
+  }, {threshold:.08});
+
+  all.forEach(function(card,i){
+    card._d = (i%4)*70;
+    loader.observe(card); reveal.observe(card);
+    /* Maus-Glanz */
+    card.addEventListener('pointermove', function(ev){
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (ev.clientX-r.left)+'px');
+      card.style.setProperty('--my', (ev.clientY-r.top)+'px');
+    });
+    /* Vorschau beim Hover (nur mit Maus) */
+    var hov = window.matchMedia('(hover:hover)').matches;
+    var v = card.querySelector('video');
+    if(hov){
+      card.addEventListener('mouseenter', function(){
+        if(!v.src || card.classList.contains('active')) return;
+        var p = v.play(); if(p && p.catch) p.catch(function(){});
+        card.classList.add('playing');
+      });
+      card.addEventListener('mouseleave', function(){
+        if(card.classList.contains('active')) return;
+        v.pause(); card.classList.remove('playing');
+        if(card._item.poster){ v.load(); }
+        else { try{ v.currentTime = previewTime(card, v); }catch(e){} }
+      });
+    }
+    card.addEventListener('click', function(){ activate(card); });
+    card.addEventListener('keydown', function(ev){ if(ev.target===card && (ev.key==='Enter'||ev.key===' ')){ ev.preventDefault(); activate(card);} });
+  });
+
+  /* Abspielen direkt in der Karte, mit Ton und Bedienleiste */
+  var activeCard = null;
+  function resetCard(c){
+    var v = c.querySelector('video');
+    v.pause(); v.controls = false; v.muted = true; v.loop = true;
+    c.classList.remove('active','playing');
+    if(c._item.poster){ v.load(); }
+    else { try{ v.currentTime = previewTime(c, v); }catch(e){} }
+  }
+  function activate(card){
+    if(card.classList.contains('active')) return;
+    if(activeCard) resetCard(activeCard);
+    var v = card.querySelector('video');
+    if(!v.src){ v.src = card._item.src; }
+    v.muted = false; v.loop = false; v.controls = true;
+    try{ v.currentTime = 0; }catch(e){}
+    card.classList.add('active'); activeCard = card;
+    var p = v.play(); if(p && p.catch) p.catch(function(){});
+  }
+
+  /* Lightbox */
+  var lb = document.getElementById('lb');
+  var lv = lb.querySelector('video');
+  var cb = lb.querySelector('.cap b'), cs = lb.querySelector('.cap span');
+  var cur = null, list = [];
+  var COL = {red:['#ff2a55','255,42,85'], purple:['#b44dff','180,77,255'], blue:['#00e5ff','0,229,255'], pink:['#ff3df2','255,61,242']};
+
+  function openLb(card){
+    var sec = card._section;
+    list = all.filter(function(c){ return c._section === sec; });
+    show(card);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function show(card){
+    cur = card;
+    var cls = ['red','purple','pink'].filter(function(c){ return card._section.classList.contains(c); })[0] || 'blue';
+    lb.style.setProperty('--c', COL[cls][0]); lb.style.setProperty('--rgb', COL[cls][1]);
+    var v = card.querySelector('video'); v.pause();
+    lv.src = card._item.src;
+    lv.poster = card._item.poster || '';
+    cb.textContent = card._item.t; cs.textContent = card._item.m || '';
+    var p = lv.play(); if(p && p.catch) p.catch(function(){});
+    var one = list.length < 2;
+    lb.querySelector('.prev').style.display = lb.querySelector('.next').style.display = one ? 'none' : '';
+  }
+  function step(d){
+    if(!cur) return;
+    var i = list.indexOf(cur); show(list[(i+d+list.length)%list.length]);
+  }
+  function closeLb(){
+    lv.pause(); lv.removeAttribute('src'); lv.load();
+    lb.classList.remove('open'); document.body.style.overflow = ''; cur = null;
+  }
+  lb.querySelector('.x').addEventListener('click', closeLb);
+  lb.querySelector('.prev').addEventListener('click', function(){ step(-1); });
+  lb.querySelector('.next').addEventListener('click', function(){ step(1); });
+  lb.addEventListener('click', function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='Escape') closeLb();
+    else if(e.key==='ArrowLeft') step(-1);
+    else if(e.key==='ArrowRight') step(1);
+  });
+
+  /* Fortschrittsbalken */
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max>0 ? (h.scrollTop/max*100) : 0) + '%';
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
